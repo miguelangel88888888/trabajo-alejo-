@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Consulta el clima actual de ciudades de todo el mundo.">
+    <title>Dashboard de clima</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="scripts/main.js"></script>
+  </head>
+  <body>
+    <!-- Encabezado con la identidad del dashboard y una breve descripción. -->
+    <header class="site-header">
+      <a class="brand" href="./">
+        <img class="brand-crest" src="assets/gothic-angel.jpg" alt="">
+        <span>Clima<span class="brand-light">Claro</span></span>
+      </a>
+      <p class="header-caption">El clima de tus ciudades, en un solo lugar</p>
+    </header>
+
+    <!-- Contenido principal: búsqueda, preferencias, clima actual e historial. -->
+    <main class="dashboard">
+      <!-- Presentación inicial de la función de la aplicación. -->
+      <section class="welcome">
+        <div class="welcome-copy">
+          <p class="eyebrow">Dashboard de clima</p>
+          <h1>Consulta el clima</h1>
+          <p>Busca una ciudad para conocer sus condiciones actuales.</p>
+        </div>
+      </section>
+
+      <!-- Formulario para buscar ciudades y cambiar las unidades mostradas. -->
+      <section class="search-panel panel" aria-labelledby="search-title">
+        <div class="search-panel-heading">
+          <h2 id="search-title">Buscar una ciudad</h2>
+          <img class="search-engraving" src="assets/gothic-demon.jpg" alt="">
+        </div>
+        <form id="city-search" class="search-form" novalidate>
+          <label class="sr-only" for="city-name">Nombre de la ciudad</label>
+          <input
+            id="city-name"
+            name="city"
+            type="search"
+            placeholder="Ej. Armenia, Tokio, Madrid"
+            autocomplete="off"
+            aria-describedby="search-hint"
+          >
+          <button id="search-button" class="button button-primary" type="submit">Buscar</button>
+        </form>
+        <p id="search-hint" class="field-hint">Escribe al menos 2 caracteres.</p>
+
+        <fieldset class="preferences">
+          <legend class="sr-only">Preferencias de unidades</legend>
+          <div class="preference">
+            <label for="temperature-unit">Temperatura</label>
+            <select id="temperature-unit" name="temperature-unit">
+              <option value="celsius">°C</option>
+              <option value="fahrenheit">°F</option>
+            </select>
+          </div>
+          <div class="preference">
+            <label for="wind-unit">Velocidad del viento</label>
+            <select id="wind-unit" name="wind-unit">
+              <option value="km/h">km/h</option>
+              <option value="m/s">m/s</option>
+              <option value="mph">mph</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- Mensajes accesibles y lista para elegir entre ciudades coincidentes. -->
+        <p id="app-status" class="status-message" role="status" aria-live="polite"></p>
+
+        <section id="city-results" class="city-results" aria-labelledby="results-title" hidden>
+          <h3 id="results-title">Selecciona la ciudad correcta</h3>
+          <ul id="city-results-list" class="result-list"></ul>
+        </section>
+      </section>
+
+      <!-- Tarjetas que JavaScript completa con el clima y las consultas recientes. -->
+      <div class="content-grid">
+        <section id="weather-panel" class="weather-card panel" aria-labelledby="weather-city" hidden>
+          <div class="weather-heading">
+            <div>
+              <p class="card-eyebrow">Clima actual</p>
+              <h2 id="weather-city"></h2>
+              <p id="weather-location" class="weather-location"></p>
+            </div>
+            <img class="weather-mark" src="assets/gothic-heart.jpg" alt="" loading="lazy">
+          </div>
+          <div class="weather-summary">
+            <p id="weather-temperature" class="temperature"></p>
+            <p id="weather-description" class="weather-description"></p>
+          </div>
+          <div class="weather-details">
+            <div class="detail">
+              <span class="detail-icon" aria-hidden="true">〰</span>
+              <div>
+                <p class="detail-label">Velocidad del viento</p>
+                <p id="weather-wind" class="detail-value"></p>
+              </div>
+            </div>
+            <div class="detail">
+              <span class="detail-icon" aria-hidden="true">◷</span>
+              <div>
+                <p class="detail-label">Hora local de medición</p>
+                <p id="weather-time" class="detail-value"></p>
+              </div>
+            </div>
+          </div>
+          <p class="data-source">Datos actuales de Open-Meteo</p>
+        </section>
+
+        <section class="history-panel panel" aria-labelledby="history-title">
+          <div class="section-heading">
+            <div>
+              <p class="card-eyebrow">Tus consultas</p>
+              <h2 id="history-title">Historial</h2>
+            </div>
+            <div class="history-heading-art">
+              <img src="assets/gothic-king.jpg" alt="" loading="lazy">
+              <span class="history-count" id="history-count">0/5</span>
+            </div>
+          </div>
+          <div class="history-sort">
+            <label for="history-sort">Ordenar por</label>
+            <select id="history-sort" name="history-sort">
+              <option value="recent">Más recientes</option>
+              <option value="name-asc">Nombre (A-Z)</option>
+              <option value="name-desc">Nombre (Z-A)</option>
+              <option value="temperature-desc">Temperatura (mayor a menor)</option>
+              <option value="temperature-asc">Temperatura (menor a mayor)</option>
+            </select>
+          </div>
+          <p id="history-empty" class="empty-state">Las ciudades que consultes aparecerán aquí.</p>
+          <ul id="history-list" class="history-list"></ul>
+        </section>
+      </div>
+    </main>
+
+    <!-- Atribución de la fuente de datos meteorológicos. -->
+    <footer class="site-footer">
+      <p>Información meteorológica de <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></p>
+    </footer>
+  </body>
+</html>
